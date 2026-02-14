@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Smart Triage Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🧠 AI TRIAGE</h2>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Patients</li>
+            <li>Analytics</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Smart Patient Risk Assessment</h1>
+            <p>AI-Powered Healthcare Intelligence</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card form-card">
+            <h2>Enter Patient Details</h2>
+
+            <form id="triageForm">
+                <div class="grid">
+                    <input type="number" name="Age" placeholder="Age" required>
+                    <input type="number" name="Blood_Pressure" placeholder="Blood Pressure" required>
+                    <input type="number" name="Heart_Rate" placeholder="Heart Rate" required>
+                    <input type="number" step="0.1" name="Temperature" placeholder="Temperature" required>
+
+                    <select name="Symptoms" required>
+                        <option value="">Select Symptom</option>
+                        <option value="chest pain">Chest Pain</option>
+                        <option value="headache">Headache</option>
+                        <option value="fever">Fever</option>
+                        <option value="breathing issue">Breathing Issue</option>
+                    </select>
+
+                    <select name="Condition" required>
+                        <option value="">Pre-existing Condition</option>
+                        <option value="diabetes">Diabetes</option>
+                        <option value="hypertension">Hypertension</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Analyze Risk</button>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="card result-card hidden">
+            <h2>Assessment Result</h2>
+
+            <div class="result-grid">
+                <div class="risk-box">
+                    <h3>Risk Level</h3>
+                    <p id="riskLevel">-</p>
+                </div>
+
+                <div class="risk-box">
+                    <h3>Department</h3>
+                    <p id="department">-</p>
+                </div>
+
+                <div class="risk-box">
+                    <h3>Confidence</h3>
+                    <p id="confidence">-</p>
+                </div>
+            </div>
+
+            <canvas id="confidenceChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
